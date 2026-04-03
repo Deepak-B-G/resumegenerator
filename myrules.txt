@@ -1,0 +1,121 @@
+Here's the complete set of instructions you've established across all sessions:
+
+📐 Layout & Margins
+
+Page size: Letter
+Margins: 0.40" left/right, 0.26" top/bottom (equal)
+After every build: use pdfplumber to measure top vs bottom margin — iterate spacing until difference is < 3pt (ideally < 2pt)
+Never leave a large blank gap at the bottom
+
+
+📋 Section Order (locked)
+Summary → Technical Skills → Professional Experience → Projects → Education
+
+✍️ Three Core Content Principles
+
+Achievement-Driven: Every bullet = strong past-tense action verb + measurable result (%, $, time, scale) + tools/tech
+JD Alignment: Mirror exact JD spelling, casing, and connector words ("or" vs "and", slash variants, Oxford comma) for every keyword — 0 missing phrases verified programmatically
+First Impression (Summary): 2–4 lines MAX — immediately communicates credibility, unique strengths, and measurable achievements
+
+
+🎯 ATS Score Strategy (94%+ target)
+
+Root cause of low scores: partial phrase matches — must use exact JD phrasing verbatim including exact casing
+Front-load every exact JD phrase in summary AND weave into bullets
+Verb form mismatch: JD infinitive "extract, prepare and model" ≠ past tense "extracted" — use coursework fallback with exact JD form (but you've now banned coursework — so embed via present-tense framing in bullets like "Committed to..." or "Mentor junior..." etc.)
+PDF line-split detection: phrases that fall at line breaks won't be found by .replace('\n',' ') — fix by restructuring bullet or embedding phrase on a single line
+Connector words matter: "or" vs "and" variants, slash variants — copy exactly from JD
+Standalone phrases: parentheticals may be stripped by ATS — phrases must appear standalone
+
+
+🔍 Mandatory Verification Protocol
+After every build, run programmatic audit using .lower().replace('\n', ' ') normalization:
+- Pages: 1 (verified via pypdf)
+- Missing JD phrases: 0
+- Em-dashes (—) in bullets, summary, education: 0
+- Hyphens ( - ) in bullets: 0
+- Long bullets (plain text > 220 chars): 0
+- All job dates on single lines (adaptive right_pct=30 for long employer names)
+- pdfplumber top vs bottom margin difference: < 3pt
+- Clickable hyperlinks present
+
+🛠️ Technical Skills Format (locked)
+
+Max 5 rows, each row = one concise line of actual tools/skills with a bold label
+Pick only top JD-relevant skills per category — never dump all keywords as a paragraph
+JD-specific phrases that don't fit cleanly as skills go into summary and bullets instead
+Format: skill_row() helper → Paragraph(f"<b>{label}:</b> {items}", skill_style)
+
+
+⚙️ Spacing Defaults (tune per-resume via binary search)
+ParameterTypical RangeSEC_BEFORE6.4 – 12.0AFTER_RULE~3AFTER_BULLET0.82 – 1.60AFTER_JOB6.4 – 12.0AFTER_PROJ_TITLE~2skill_style leading8.7 – 12.0bullet_style leading~10.5
+
+When gap > 10pt: jump by 0.6–1.0pt increments
+When gap < 5pt: use 0.2–0.4pt increments
+Binary search pattern: find 1-page boundary, then fine-tune bullet/sk_lead to close the bottom gap
+
+
+🎨 Visual Design Constants
+Name size    16.5pt bold
+Body text.   7.6–8.4pt
+Section headers.  9.3pt bold ACCENT
+Two-column job headers.  Table with adaptive colWidths
+Rule   0.55pt ACCENT horizontal rule under every section
+
+🚫 Permanent Rules You've Set
+
+No coursework block — ever (locked in after QVC session)
+No em-dashes anywhere in the document
+No " - " hyphens in bullets
+No bullets over 220 plain-text characters
+No dumping all skills as a keyword paragraph
+File naming convention: Nikhil_Reddy_[Role]_[Company].pdf
+
+
+🔑 Key Lessons Learned (Hardest-Won)
+
+Split coursework into 2 paragraphs if it's too long — a single Paragraph() gets truncated silently
+Binary search stale reads happen when the output filename changes mid-session — always verify the output_path variable matches what you're reading
+\x7f control char from ReportLab bullet indicator can prefix the first word — screws up phrase detection; verify with text.replace('\x7f','') when debugging
+Two scripts competing — always check output_path at the top of the script before spacing iterations
+Silent patch failures — Python string replacements fail silently if the target string has any whitespace/newline difference; always print "fixed" / "MISS" confirmation
+
+🏆 Top Skills Verbatim Coverage (biggest ATS lever)
+Jobscan has a dedicated "Top Skills" section that carries heavy weighting. Every single tool listed under "Top Skills" in the job posting must appear verbatim somewhere in the resume — ideally in the Skills section label or row items, not buried in a bullet. This is separate from the general phrase audit.
+Rule: After building the skills section, cross-check it line-by-line against the JD's "Top Skills" list before running the full audit.
+
+🔁 Frequency Strategy (never documented)
+Jobscan scores higher when a keyword appears multiple times. Core JD phrases should appear in at least 2 of these 3 locations:
+
+Summary
+Skills row (label or items)
+At least one bullet
+
+Single-occurrence phrases only need to appear once. The most critical 5–6 phrases should hit all three locations.
+
+🔤 Exact Symbol & Punctuation Matching
+Already partially covered but never stated as a formal rule: ATS systems are often literal about:
+
+Slashes: "KYC/AML" not "KYC and AML", "Power BI" not "PowerBI"
+Ampersands: "Business & Data Analyst" if that's the JD title
+Parentheses: "Excel (Charting and Pivot-Tables)" must include the parenthetical exactly
+Hyphens in compound terms: "data-driven" vs "data driven", "LLM-enabled" vs "LLM enabled"
+Capitalization: "Power BI" not "power bi", "SQL" not "sql" — even though .lower() normalizes for audit purposes, the rendered PDF text must match for human ATS reviewers
+
+
+🏷️ Skills Row Labels Should Mirror JD Language
+Not documented: the label of each skills row (the bold part before the colon) should itself use JD terminology where possible. Examples:
+
+JD says "BI tools (MicroStrategy)" → label: "BI Tools & Data Visualization" not "Visualization"
+JD says "ETL/ELT tools such as SSIS" → label: "ETL/ELT & Data Engineering"
+JD says "AWS-based data science environments" → label: "AWS-Based Data Science Environments"
+
+This embeds additional phrase coverage without cluttering bullet text.
+
+🐛 Systemic Bug Risks (not formally documented)
+These have caused silent failures multiple times:
+
+Always verify output_path at the top of the script before running binary search spacing — a mismatch means every spacing iteration reads stale data from a different file
+String replacement confirmation — every .replace() patch must print "fixed" or "MISS" — never assume it worked
+Binary search function scope — the try_spacing() function must reference the same output_path variable as the script; hardcode if needed
+pdfplumber word extraction — if the page has zero words (blank page artifact), min() will throw; always guard with if words

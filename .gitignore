@@ -1,0 +1,14 @@
+.env
+output/
+base_resumes/*.pdf
+base_resumes/*.docx
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+node_modules/
+package-lock.json
