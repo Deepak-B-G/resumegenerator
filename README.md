@@ -68,3 +68,6 @@ uv run resumeforge serve
 3. **Claude Generation:** Tailors bullets focusing on the missing aspects without hallucinations.
 4. **Validation Gate:** Performs aggressive layout checks. (Loops back to Claude up to 2 times upon PDF margin or text failures).
 5. **Renderer:** Assembles and builds finalized `.docx` variants + converts them to clean `.pdf` instances via `pdfplumber` verifications.
+
+
+## Test Changes
